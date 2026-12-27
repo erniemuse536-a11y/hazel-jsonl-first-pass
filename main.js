@@ -10,7 +10,8 @@ for(let i=0;i<=buf.length;i++){
     start=i+1;
     let v;
     try{v=JSON.parse(dec.decode(line));}catch{continue;}
-    if(v!==null&&typeof v==='object'&&!Array.isArray(v)){out.push(line,Buffer.from('\n'));}
+    const isObject=v!==null&&typeof v==='object'&&!Array.isArray(v);
+    if(isObject){out.push(line,Buffer.from('\n'));}
   }
 }
 process.stdout.write(Buffer.concat(out));
